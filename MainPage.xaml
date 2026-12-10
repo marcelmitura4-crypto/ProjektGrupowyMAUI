@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:weather_app.ViewModels"
+             x:Class="weather_app.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Powietrze">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Kraków" FontSize="22" FontAttributes="Bold" />
+            <Label Text="{Binding Aktualizacja}" TextColor="Gray" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding Komunikat}" TextColor="Red" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10">
+                <Label Grid.Row="0" Text="PM10" FontSize="18" />
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Pm10}" FontSize="18" FontAttributes="Bold" />
+
+                <Label Grid.Row="1" Text="PM2.5" FontSize="18" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Pm25}" FontSize="18" FontAttributes="Bold" />
+
+                <Label Grid.Row="2" Text="Indeks europejski" FontSize="18" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Aqi}" FontSize="18" FontAttributes="Bold" />
+
+                <Label Grid.Row="3" Text="Indeks UV" FontSize="18" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Uv}" FontSize="18" FontAttributes="Bold" />
+            </Grid>
+
+            <Button Text="Odśwież" Command="{Binding OdswiezCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
