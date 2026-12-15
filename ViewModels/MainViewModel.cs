@@ -8,6 +8,7 @@ namespace weather_app.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     private readonly PowietrzeSerwis _serwis;
+    private double? _pomiarPm10;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(OdswiezCommand))]
@@ -58,11 +59,12 @@ public partial class MainViewModel : ObservableObject
             }
 
             var teraz = dane.Teraz;
+            _pomiarPm10 = teraz.Pm10;
             Pm10 = Tekst(teraz.Pm10, "µg/m³");
             Pm25 = Tekst(teraz.Pm25, "µg/m³");
             Aqi = Tekst(teraz.Aqi, "");
             Uv = Tekst(teraz.Uv, "");
-            Aktualizacja = "Pomiar z: " + teraz.Czas?.Replace("T", " ");
+            Aktualizacja = "Dane z: " + teraz.Czas?.Replace("T", " ");
         }
         catch (HttpRequestException)
         {
@@ -80,6 +82,21 @@ public partial class MainViewModel : ObservableObject
         {
             IsBusy = false;
         }
+    }
+
+    [RelayCommand]
+    private async Task CoToZnaczy()
+    {
+        if (_pomiarPm10 == null)
+        {
+            Komunikat = "Najpierw pobierz dane.";
+            return;
+        }
+
+        await Shell.Current.GoToAsync("details", new Dictionary<string, object>
+        {
+            ["pm10"] = _pomiarPm10.Value
+        });
     }
 
     private bool MoznaPobrac()

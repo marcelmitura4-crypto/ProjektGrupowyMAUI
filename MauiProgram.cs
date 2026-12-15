@@ -20,6 +20,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<PowietrzeSerwis>();
         builder.Services.AddTransient<MainViewModel>();
         builder.Services.AddTransient<MainPage>();
+        builder.Services.AddTransient<DetailsPageViewModel>();
+        builder.Services.AddTransient<DetailsPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

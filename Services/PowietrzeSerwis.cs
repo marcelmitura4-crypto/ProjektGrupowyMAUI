@@ -13,5 +13,5 @@ public class PowietrzeSerwis
 
     public Task<OdpowiedzPowietrze?> PobierzAsync() =>
         _http.GetFromJsonAsync<OdpowiedzPowietrze>(
-            "v1/air-quality?latitude=50.06&longitude=19.94&current=pm10,pm2_5,european_aqi,uv_index&timezone=Europe/Warsaw");
+            "v1/air-quality?latitude=50.06&longitude=19.94&current=pm10,pm2_5,european_aqi,uv_index&timezone=Europe/Warsaw&domains=cams_global");
 }

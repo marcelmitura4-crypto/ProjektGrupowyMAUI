@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:weather_app.ViewModels"
+             x:Class="weather_app.DetailsPage"
+             x:DataType="vm:DetailsPageViewModel"
+             Title="Co to znaczy">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="{Binding Wynik}" FontSize="22" FontAttributes="Bold" />
+            <Label Text="{Binding Porownanie}" FontSize="18" />
+            <Label Text="{Binding Rada}" FontSize="18" />
+            <Label Text="Próg to norma dobowa, a wynik dotyczy jednej godziny, więc porównanie jest orientacyjne." />
+            <Label Text="Źródło progu: rozporządzenie Ministra Środowiska z 24 sierpnia 2012 r. w sprawie poziomów niektórych substancji w powietrzu (Dz.U. 2012 poz. 1031)." FontSize="12" TextColor="Gray" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

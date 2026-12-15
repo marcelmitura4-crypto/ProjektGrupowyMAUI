@@ -29,6 +29,7 @@
             </Grid>
 
             <Button Text="Odśwież" Command="{Binding OdswiezCommand}" />
+            <Button Text="Co to znaczy?" Command="{Binding CoToZnaczyCommand}" />
         </VerticalStackLayout>
     </ScrollView>
 
